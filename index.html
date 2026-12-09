@@ -281,6 +281,40 @@
     .slide-cap { display: none; }
   }
   @media (prefers-reduced-motion: reduce) { .carousel .slide, .banner.carousel .slide img { transition: none; } }
+  /* ================= CH07 vector techniques ================= */
+  /* Icon Fonts (CH07-5.4): footer contact list */
+  .contact-list { list-style: none; display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 0; }
+  .contact-list li { display: flex; align-items: center; gap: 12px; margin: 0; }
+  .contact-list .material-symbols-outlined { font-size: 22px; width: 24px; flex: none; overflow: hidden; color: var(--gold, #C8A45D);
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+
+  /* SVG line animation (CH07-5.5): gold underline that draws under each section heading */
+  .h2-line { display: block; width: 200px; max-width: 60%; height: 12px; margin-top: 14px; overflow: visible; }
+  .h2-line path { fill: none; stroke: var(--gold, #C8A45D); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+  .motion .h2-line path { stroke-dashoffset: 1; transition: stroke-dashoffset 1s cubic-bezier(.65, 0, .35, 1) .45s; }
+  .motion h2.in .h2-line path { stroke-dashoffset: 0; }
+  .cta .h2-line path { stroke: #ffffff; }
+  /* SVG icons (CH07-5.1): educational goals */
+  .goal-ic { display: block; width: 48px; height: 48px; margin: 14px 0 4px; color: var(--black); transition: color .3s ease, transform .3s ease; }
+  .goal h3 { transition: color .3s ease; }
+  .goal:hover .goal-ic { color: var(--gold, #C8A45D); transform: scale(1.08); }
+  .goal:hover h3 { color: var(--red); }
+
+  /* SVG icons (CH07-5.1): facility cards until the photos are taken */
+  .facility .media-slot.fac-ph { background: #f4f1ea; align-items: center; justify-content: center; }
+  .facility .media-slot.fac-ph::before { display: none; }
+  .fac-ph .fac-ic { width: 64px; height: 64px; color: var(--black); transition: color .3s ease, transform .3s ease; }
+  .facility:hover .media-slot.fac-ph { background: #efe8da; }
+  .facility:hover .fac-ph .fac-ic { color: var(--red); transform: scale(1.06); }
+  .fac-ph .ph-tag { position: absolute; left: 14px; bottom: 10px; font-size: 11px; font-weight: 700; letter-spacing: .08em; color: var(--red); }
+
+  /* CSS clip-path (CH07-5.3): photo with a cut corner, gold showing through */
+  .cut-corner { background: var(--gold, #C8A45D); line-height: 0; }
+  .cut-corner > * { clip-path: polygon(0 0, 100% 0, 100% 78%, 82% 100%, 0 100%); }
+
+  /* Fix: keep the dark fade above the carousel photos (also when "reduce motion" is on) */
+  .banner::after { z-index: 1; }
+  .banner .banner-text { z-index: 2; }
 </style>
 <script>
   /* Motion: hide the page for a moment until the reveal script is ready (avoids a flash). */
@@ -289,6 +323,8 @@
     setTimeout(function () { document.documentElement.classList.remove('motion-wait'); }, 2000);
   }
 </script>
+<!-- CH07 Icon Fonts: Google Material Symbols (only the 3 icons used) -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&amp;icon_names=call,location_on,mail&amp;display=block">
 </head>
 <body>
 
@@ -400,7 +436,7 @@
             </ul>
           </div>
           <figure class="about-side">
-            <img src="graph/hero-department.jpg" width="1200" height="927" loading="lazy" alt="經營管理學系師生手持系旗合影 Students and faculty of the Department of Business Management holding the department banner">
+            <div class="cut-corner"><img src="graph/hero-department.jpg" width="1200" height="927" loading="lazy" alt="經營管理學系師生手持系旗合影 Students and faculty of the Department of Business Management holding the department banner"></div>
             <figcaption><span lang="zh">經營管理學系師生校外參訪合影</span><span lang="en">Students and faculty on a department field trip</span></figcaption>
           </figure>
         </div>
@@ -421,21 +457,25 @@
         <div class="goals">
           <div class="goal">
             <div class="n">01</div>
+            <svg class="goal-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
             <h3><span lang="zh">人文素養與職場倫理</span><span lang="en">Humanity &amp; Workplace Ethics</span></h3>
             <p><span lang="zh">培育具人文素養與重視職場倫理之商管人才。</span><span lang="en">Developing business professionals with humanistic literacy and a strong commitment to workplace ethics.</span></p>
           </div>
           <div class="goal">
             <div class="n">02</div>
+            <svg class="goal-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V17h5v-1.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>
             <h3><span lang="zh">創意思考能力</span><span lang="en">Creative Thinking</span></h3>
             <p><span lang="zh">培育具創意思考能力之商管人才。</span><span lang="en">Developing business professionals who think creatively.</span></p>
           </div>
           <div class="goal">
             <div class="n">03</div>
+            <svg class="goal-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.8.4 5 2.8 5 5.8"/></svg>
             <h3><span lang="zh">團隊合作精神</span><span lang="en">Teamwork</span></h3>
             <p><span lang="zh">培育具團隊合作精神之商管人才。</span><span lang="en">Developing business professionals who work effectively in teams.</span></p>
           </div>
           <div class="goal">
             <div class="n">04</div>
+            <svg class="goal-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>
             <h3><span lang="zh">跨文化視野</span><span lang="en">Cross-Cultural Vision</span></h3>
             <p><span lang="zh">培育具跨文化視野之商管人才。</span><span lang="en">Developing business professionals with a cross-cultural, global outlook.</span></p>
           </div>
@@ -456,32 +496,38 @@
         </figure>
         <div class="facilities">
           <article class="facility">
-            <div class="media-slot"><code>graph/facility-case-room.jpg</code></div>
+            <!-- Photo coming: replace this div with <img src="graph/facility-case-room.jpg" alt="..."> -->
+            <div class="media-slot fac-ph"><svg class="fac-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h11a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H8l-4 3V6a1 1 0 0 1 1-1z"/><path d="M19 9h1a1 1 0 0 1 1 1v9l-3-2.5h-6a1 1 0 0 1-1-1V16"/></svg><span class="ph-tag"><span lang="zh">照片即將更新</span><span lang="en">Photo coming soon</span></span></div>
             <h3><span lang="zh">個案教學研討室</span><span lang="en">Case Study Seminar Room</span></h3>
             <p><span lang="zh">以翻轉教育理論設計的個案討論環境。</span><span lang="en">A case discussion space designed around flipped-classroom teaching.</span></p>
           </article>
           <article class="facility">
-            <div class="media-slot"><code>graph/facility-cafe.jpg</code></div>
+            <!-- Photo coming: replace this div with <img src="graph/facility-cafe.jpg" alt="..."> -->
+            <div class="media-slot fac-ph"><svg class="fac-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5v2.5M12 3.5v2.5"/></svg><span class="ph-tag"><span lang="zh">照片即將更新</span><span lang="en">Photo coming soon</span></span></div>
             <h3><span lang="zh">實習教室（知足咖啡館）</span><span lang="en">Practicum Café (Zhizu Café)</span></h3>
             <p><span lang="zh">外場行銷體驗實習場域，建置高規格專業餐飲與服務設備。</span><span lang="en">A front-of-house practicum space with professional food service and hospitality equipment.</span></p>
           </article>
           <article class="facility">
-            <div class="media-slot"><code>graph/facility-smart-store.jpg</code></div>
+            <!-- Photo coming: replace this div with <img src="graph/facility-smart-store.jpg" alt="..."> -->
+            <div class="media-slot fac-ph"><svg class="fac-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><path d="M9.5 14a3.5 3.5 0 0 1 5 0"/><circle cx="12" cy="16.6" r=".6"/></svg><span class="ph-tag"><span lang="zh">照片即將更新</span><span lang="en">Photo coming soon</span></span></div>
             <h3><span lang="zh">智慧商店</span><span lang="en">Smart Store Lab</span></h3>
             <p><span lang="zh">建置虛擬情境，讓學生提早適應無人商店的概念。</span><span lang="en">A simulated retail environment that introduces students to unstaffed, smart-store concepts.</span></p>
           </article>
           <article class="facility">
-            <div class="media-slot"><code>graph/facility-intl-business.jpg</code></div>
+            <!-- Photo coming: replace this div with <img src="graph/facility-intl-business.jpg" alt="..."> -->
+            <div class="media-slot fac-ph"><svg class="fac-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M3 13h18"/></svg><span class="ph-tag"><span lang="zh">照片即將更新</span><span lang="en">Photo coming soon</span></span></div>
             <h3><span lang="zh">國際商務教室</span><span lang="en">International Business Classroom</span></h3>
             <p><span lang="zh">提供安靜舒適的研習空間。</span><span lang="en">A quiet, comfortable space for study and seminars.</span></p>
           </article>
           <article class="facility">
-            <div class="media-slot"><code>graph/facility-presentation.jpg</code></div>
+            <!-- Photo coming: replace this div with <img src="graph/facility-presentation.jpg" alt="..."> -->
+            <div class="media-slot fac-ph"><svg class="fac-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M12 16v4M8 20h8"/><path d="M7 12l3-3 2 2 4-4"/></svg><span class="ph-tag"><span lang="zh">照片即將更新</span><span lang="en">Photo coming soon</span></span></div>
             <h3><span lang="zh">簡報與溝通教室</span><span lang="en">Presentation &amp; Communication Room</span></h3>
             <p><span lang="zh">具備簡報投影等相關影音設備。</span><span lang="en">Equipped with projection and audio-visual equipment for presentations.</span></p>
           </article>
           <article class="facility">
-            <div class="media-slot"><code>graph/facility-mice.jpg</code></div>
+            <!-- Photo coming: replace this div with <img src="graph/facility-mice.jpg" alt="..."> -->
+            <div class="media-slot fac-ph"><svg class="fac-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h3v3H8z"/></svg><span class="ph-tag"><span lang="zh">照片即將更新</span><span lang="en">Photo coming soon</span></span></div>
             <h3><span lang="zh">MICE 國際會展教學教室</span><span lang="en">MICE Teaching Classroom</span></h3>
             <p><span lang="zh">會議、獎勵旅遊、大型會議與展覽產業之教學場域。</span><span lang="en">A teaching space for the meetings, incentives, conferences and exhibitions industry.</span></p>
           </article>
@@ -536,11 +582,12 @@
     <div class="cols">
       <div>
         <div class="big"><span lang="zh">慈濟大學<br>經營管理學系</span><span lang="en">Department of Business Management<br>Tzu Chi University</span></div>
-        <p>
-          <span lang="zh">970 花蓮市介仁街 67 號</span><span lang="en">No. 67, Jieren St., Hualien City 970, Taiwan</span><br>
-          <span lang="zh">電話</span><span lang="en">Tel</span> 03-857-2677 ext. 31682<br>
-          <a href="mailto:ss62@gms.tcu.edu.tw">ss62@gms.tcu.edu.tw</a>
-        </p>
+        <!-- CH07 Icon Fonts: contact list with Material Symbols icons -->
+        <ul class="contact-list">
+          <li><span class="material-symbols-outlined" aria-hidden="true">location_on</span><span><span lang="zh">970 花蓮市介仁街 67 號</span><span lang="en">No. 67, Jieren St., Hualien City 970, Taiwan</span></span></li>
+          <li><span class="material-symbols-outlined" aria-hidden="true">call</span><span><span lang="zh">電話</span><span lang="en">Tel</span> 03-857-2677 ext. 31682</span></li>
+          <li><span class="material-symbols-outlined" aria-hidden="true">mail</span><a href="mailto:ss62@gms.tcu.edu.tw">ss62@gms.tcu.edu.tw</a></li>
+        </ul>
       </div>
       <div>
         <h4><span lang="zh">網站導覽</span><span lang="en">Explore</span></h4>
@@ -662,6 +709,12 @@
   if (!playing) { toggle.innerHTML = '&#9654;'; toggle.setAttribute('aria-label', '播放輪播 Play'); }
   restartBar(); schedule();
 })();
+</script>
+<script>
+/* CH07-5.5 SVG line animation: add a gold underline to every section heading (it draws in when the heading appears). */
+document.querySelectorAll('main h2').forEach(function (h) {
+  h.insertAdjacentHTML('beforeend', '<svg class="h2-line" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M3 8 C 50 2, 130 2, 197 6"/></svg>');
+});
 </script>
 <script>
 /* ================= Motion layer (vanilla JS, no libraries) ================= */
