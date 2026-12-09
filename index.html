@@ -388,6 +388,64 @@
   @media (max-width: 560px) { .kpi b { font-size: 44px; } #dashboard .dash-top { flex-direction: column; } #dashboard .sample { margin-top: 0; }
     .lc text { font-size: 24px; } .lc .xl { transform: translateY(12px); } .lc-wrap { margin-bottom: 10px; } }
 
+  /* ---------- Hide / show the sidebar (desktop) ---------- */
+  .sn-toggle { position: fixed; top: 26px; left: 222px; z-index: 70; width: 36px; height: 36px; display: grid; place-items: center;
+    border: 1px solid transparent; border-radius: 8px; background: transparent; color: var(--grey-600); cursor: pointer;
+    transition: left .3s ease, background-color .2s, color .2s, border-color .2s, box-shadow .2s; }
+  .sn-toggle:hover { background: #f4f4f4; color: var(--black); }
+  .sn-toggle:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+  .sn-toggle .material-symbols-outlined { font-size: 24px; }
+  .sn-head { padding-right: 44px; }
+  @media (min-width: 861px) {
+    body { transition: padding-left .3s ease; }
+    .sidenav { transition: transform .3s ease, visibility 0s 0s; }
+    html.sn-collapsed body { padding-left: 0; }
+    html.sn-collapsed .sidenav { transform: translateX(-100%); visibility: hidden; transition: transform .3s ease, visibility 0s .3s; }
+    html.sn-collapsed .sn-toggle { left: 16px; background: #fff; color: var(--black); border-color: var(--black); box-shadow: 0 4px 14px rgba(0,0,0,.18); }
+    html.sn-collapsed .sn-toggle:hover { background: var(--black); color: #fff; }
+  }
+  @media (max-width: 860px) { .sn-toggle { display: none; } .sn-head { padding-right: 8px; } }
+  @media (prefers-reduced-motion: reduce) { body, .sidenav, .sn-toggle { transition: none !important; } }
+  /* ================= Facility cards: clickable + detail window ================= */
+  .facility.is-clickable { cursor: pointer; transition: box-shadow .25s ease, border-color .25s; }
+  .facility.is-clickable:hover { box-shadow: 0 10px 28px rgba(0,0,0,.10); position: relative; z-index: 1; }
+  .fac-open { margin: 14px 22px 0; align-self: flex-start; font: inherit; font-size: 14px; font-weight: 700; color: var(--red); background: none; border: 0;
+    padding: 0 0 2px; border-bottom: 1px solid currentColor; cursor: pointer; }
+  .fac-open:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+  .facility:hover .fac-open span[aria-hidden] { display: inline-block; transform: translateX(4px); transition: transform .25s; }
+  .fac-dialog { margin: auto; width: min(1000px, calc(100vw - 48px)); max-height: calc(100vh - 48px); padding: 0; border: 0; background: #fff; color: var(--black);
+    box-shadow: 0 24px 70px rgba(0,0,0,.35); overflow: auto; }
+  .fac-dialog::backdrop { background: rgba(11,11,11,.62); }
+  .fac-dialog[open] { animation: fd-in .28s cubic-bezier(.19,1,.22,1); }
+  @keyframes fd-in { from { opacity: 0; transform: translateY(18px) scale(.98); } to { opacity: 1; transform: none; } }
+  .fd-bar { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; padding: 12px 14px 12px 24px;
+    background: #fff; border-bottom: 1px solid #e3e3e3; }
+  .fd-count { font-size: 14px; font-weight: 700; letter-spacing: .08em; color: var(--grey-600); } .fd-count b { color: var(--red); }
+  .fd-nav { display: flex; gap: 8px; }
+  .fd-btn { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--black); background: #fff; color: var(--black); cursor: pointer; border-radius: 6px; }
+  .fd-btn:hover, .fd-btn:focus-visible { background: var(--black); color: #fff; outline: none; }
+  .fd-wrap { display: grid; grid-template-columns: 1.1fr 1fr; }
+  .fd-media { background: #f4f1ea; padding: 24px; display: grid; grid-template-rows: 1fr auto; gap: 12px; }
+  .fd-main { position: relative; min-height: 300px; display: grid; place-items: center; background: #ece5d6; }
+  .fd-main img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+  .fd-main svg { width: 120px; height: 120px; color: var(--black); }
+  .fd-main .ph-tag { position: absolute; left: 14px; bottom: 12px; font-size: 12px; font-weight: 700; letter-spacing: .08em; color: var(--red); }
+  .fd-thumbs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .fd-thumbs div { aspect-ratio: 16 / 10; background: #ece5d6; }
+  .fd-text { padding: 32px 34px 34px; }
+  .fd-text h2 { font-size: 32px; font-weight: 700; line-height: 1.25; margin: 0 0 6px; letter-spacing: .01em; }
+  .fd-sub { font-size: 16px; color: var(--grey-600); margin-bottom: 18px; }
+  .fd-desc { font-size: 18px; line-height: 1.75; }
+  .fd-h { font-size: 17px; font-weight: 700; margin: 24px 0 8px; padding-top: 18px; border-top: 1px solid #e3e3e3; }
+  .fd-list { margin: 0; padding-left: 20px; font-size: 16px; line-height: 1.7; } .fd-list li { margin-bottom: 6px; }
+  .fd-note { font-size: 14px; color: var(--grey-600); margin: 22px 0 0; padding: 12px 14px; background: #f6f6f6; border-left: 3px solid var(--gold, #C8A45D); }
+  .fd-link { display: inline-block; margin-top: 16px; margin-right: 18px; font-weight: 700; color: var(--red); text-decoration: none; border-bottom: 1px solid currentColor; }
+  body.fd-lock { overflow: hidden; }
+  @media (max-width: 760px) {
+    .fac-dialog { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; }
+    .fd-wrap { grid-template-columns: 1fr; } .fd-main { min-height: 220px; } .fd-text { padding: 24px 20px 32px; } .fd-text h2 { font-size: 26px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .fac-dialog[open] { animation: none; } }
+
 </style>
 <script>
   /* Motion: hide the page for a moment until the reveal script is ready (avoids a flash). */
@@ -397,7 +455,11 @@
   }
 </script>
 <!-- CH07 Icon Fonts: Google Material Symbols (only the 3 icons used) -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&amp;icon_names=call,close,flag,home,location_on,mail,meeting_room,menu,monitoring,palette,play_circle,school,smart_toy&amp;display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&amp;icon_names=call,chevron_left,chevron_right,close,flag,format_list_bulleted,home,location_on,mail,meeting_room,menu,monitoring,palette,play_circle,school,smart_toy&amp;display=block">
+<script>
+  /* Sidebar: restore the hidden / shown choice before the page draws (avoids a jump). */
+  try { if (localStorage.getItem('sn-collapsed') === '1') document.documentElement.classList.add('sn-collapsed'); } catch (e) {}
+</script>
 </head>
 <body>
 
@@ -408,6 +470,7 @@
   <button class="sn-menu" type="button" aria-controls="sidenav" aria-expanded="false" aria-label="選單 Menu"><span class="material-symbols-outlined" aria-hidden="true">menu</span></button>
 </div>
 <div class="sn-overlay" aria-hidden="true"></div>
+<button class="sn-toggle" type="button" aria-controls="sidenav" aria-expanded="true" aria-label="隱藏選單 Hide menu" title="隱藏選單 Hide menu"><span class="material-symbols-outlined" aria-hidden="true">format_list_bulleted</span></button>
 <aside class="sidenav" id="sidenav" aria-label="主選單 Main navigation">
   <div class="sn-head">
     <a class="sn-brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -579,36 +642,48 @@
             <div class="media-slot fac-ph"><svg class="fac-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h11a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H8l-4 3V6a1 1 0 0 1 1-1z"/><path d="M19 9h1a1 1 0 0 1 1 1v9l-3-2.5h-6a1 1 0 0 1-1-1V16"/></svg><span class="ph-tag"><span lang="zh">照片即將更新</span><span lang="en">Photo coming soon</span></span></div>
             <h3><span lang="zh">個案教學研討室</span><span lang="en">Case Study Seminar Room</span></h3>
             <p><span lang="zh">以翻轉教育理論設計的個案討論環境。</span><span lang="en">A case discussion space designed around flipped-classroom teaching.</span></p>
+            <!-- Details shown in the pop-up window (edit freely) -->
+            <div class="fac-more" hidden><p class="fd-note"><span lang="zh">位置、容納人數、主要設備、相關課程與更多照片，將於課程拍攝後更新。</span><span lang="en">Location, capacity, main equipment, related courses and more photos will be added after this semester's photo shoot.</span></p><a class="fd-link" href="https://mdm.tcu.edu.tw/p/412-1021-2.php" target="_blank" rel="noopener"><span lang="zh">系所官網介紹</span><span lang="en">Official department page</span> ↗</a></div>
           </article>
           <article class="facility">
             <!-- Photo coming: replace this div with <img src="graph/facility-cafe.jpg" alt="..."> -->
             <div class="media-slot fac-ph"><svg class="fac-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5v2.5M12 3.5v2.5"/></svg><span class="ph-tag"><span lang="zh">照片即將更新</span><span lang="en">Photo coming soon</span></span></div>
             <h3><span lang="zh">實習教室（知足咖啡館）</span><span lang="en">Practicum Café (Zhizu Café)</span></h3>
             <p><span lang="zh">外場行銷體驗實習場域，建置高規格專業餐飲與服務設備。</span><span lang="en">A front-of-house practicum space with professional food service and hospitality equipment.</span></p>
+            <!-- Details shown in the pop-up window (edit freely) -->
+            <div class="fac-more" hidden><h3 class="fd-h"><span lang="zh">實際運作</span><span lang="en">How it runs</span></h3><ul class="fd-list"><li><span lang="zh">每週五於知足二館（藝文中心）營業。</span><span lang="en">Open every Friday at the Arts Center (Zhizu Building II).</span></li><li><span lang="zh">學生負責進貨、盤點、成本控制與行銷推廣，親身體驗創業與經營管理。</span><span lang="en">Students handle purchasing, inventory, cost control and promotion, gaining hands-on business experience.</span></li></ul><a class="fd-link" href="studentworks.html#works"><span lang="zh">相關學生作品：學生經營咖啡館</span><span lang="en">Related student work: Student-Run Café</span> →</a><p class="fd-note"><span lang="zh">位置、容納人數、主要設備、相關課程與更多照片，將於課程拍攝後更新。</span><span lang="en">Location, capacity, main equipment, related courses and more photos will be added after this semester's photo shoot.</span></p><a class="fd-link" href="https://mdm.tcu.edu.tw/p/412-1021-2.php" target="_blank" rel="noopener"><span lang="zh">系所官網介紹</span><span lang="en">Official department page</span> ↗</a></div>
           </article>
           <article class="facility">
             <!-- Photo coming: replace this div with <img src="graph/facility-smart-store.jpg" alt="..."> -->
             <div class="media-slot fac-ph"><svg class="fac-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><path d="M9.5 14a3.5 3.5 0 0 1 5 0"/><circle cx="12" cy="16.6" r=".6"/></svg><span class="ph-tag"><span lang="zh">照片即將更新</span><span lang="en">Photo coming soon</span></span></div>
             <h3><span lang="zh">智慧商店</span><span lang="en">Smart Store Lab</span></h3>
             <p><span lang="zh">建置虛擬情境，讓學生提早適應無人商店的概念。</span><span lang="en">A simulated retail environment that introduces students to unstaffed, smart-store concepts.</span></p>
+            <!-- Details shown in the pop-up window (edit freely) -->
+            <div class="fac-more" hidden><p class="fd-note"><span lang="zh">位置、容納人數、主要設備、相關課程與更多照片，將於課程拍攝後更新。</span><span lang="en">Location, capacity, main equipment, related courses and more photos will be added after this semester's photo shoot.</span></p><a class="fd-link" href="https://mdm.tcu.edu.tw/p/412-1021-2.php" target="_blank" rel="noopener"><span lang="zh">系所官網介紹</span><span lang="en">Official department page</span> ↗</a></div>
           </article>
           <article class="facility">
             <!-- Photo coming: replace this div with <img src="graph/facility-intl-business.jpg" alt="..."> -->
             <div class="media-slot fac-ph"><svg class="fac-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M3 13h18"/></svg><span class="ph-tag"><span lang="zh">照片即將更新</span><span lang="en">Photo coming soon</span></span></div>
             <h3><span lang="zh">國際商務教室</span><span lang="en">International Business Classroom</span></h3>
             <p><span lang="zh">提供安靜舒適的研習空間。</span><span lang="en">A quiet, comfortable space for study and seminars.</span></p>
+            <!-- Details shown in the pop-up window (edit freely) -->
+            <div class="fac-more" hidden><p class="fd-note"><span lang="zh">位置、容納人數、主要設備、相關課程與更多照片，將於課程拍攝後更新。</span><span lang="en">Location, capacity, main equipment, related courses and more photos will be added after this semester's photo shoot.</span></p><a class="fd-link" href="https://mdm.tcu.edu.tw/p/412-1021-2.php" target="_blank" rel="noopener"><span lang="zh">系所官網介紹</span><span lang="en">Official department page</span> ↗</a></div>
           </article>
           <article class="facility">
             <!-- Photo coming: replace this div with <img src="graph/facility-presentation.jpg" alt="..."> -->
             <div class="media-slot fac-ph"><svg class="fac-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M12 16v4M8 20h8"/><path d="M7 12l3-3 2 2 4-4"/></svg><span class="ph-tag"><span lang="zh">照片即將更新</span><span lang="en">Photo coming soon</span></span></div>
             <h3><span lang="zh">簡報與溝通教室</span><span lang="en">Presentation &amp; Communication Room</span></h3>
             <p><span lang="zh">具備簡報投影等相關影音設備。</span><span lang="en">Equipped with projection and audio-visual equipment for presentations.</span></p>
+            <!-- Details shown in the pop-up window (edit freely) -->
+            <div class="fac-more" hidden><p class="fd-note"><span lang="zh">位置、容納人數、主要設備、相關課程與更多照片，將於課程拍攝後更新。</span><span lang="en">Location, capacity, main equipment, related courses and more photos will be added after this semester's photo shoot.</span></p><a class="fd-link" href="https://mdm.tcu.edu.tw/p/412-1021-2.php" target="_blank" rel="noopener"><span lang="zh">系所官網介紹</span><span lang="en">Official department page</span> ↗</a></div>
           </article>
           <article class="facility">
             <!-- Photo coming: replace this div with <img src="graph/facility-mice.jpg" alt="..."> -->
             <div class="media-slot fac-ph"><svg class="fac-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h3v3H8z"/></svg><span class="ph-tag"><span lang="zh">照片即將更新</span><span lang="en">Photo coming soon</span></span></div>
             <h3><span lang="zh">MICE 國際會展教學教室</span><span lang="en">MICE Teaching Classroom</span></h3>
             <p><span lang="zh">會議、獎勵旅遊、大型會議與展覽產業之教學場域。</span><span lang="en">A teaching space for the meetings, incentives, conferences and exhibitions industry.</span></p>
+            <!-- Details shown in the pop-up window (edit freely) -->
+            <div class="fac-more" hidden><p class="fd-note"><span lang="zh">位置、容納人數、主要設備、相關課程與更多照片，將於課程拍攝後更新。</span><span lang="en">Location, capacity, main equipment, related courses and more photos will be added after this semester's photo shoot.</span></p><a class="fd-link" href="https://mdm.tcu.edu.tw/p/412-1021-2.php" target="_blank" rel="noopener"><span lang="zh">系所官網介紹</span><span lang="en">Official department page</span> ↗</a></div>
           </article>
         </div>
       </div>
@@ -682,6 +757,20 @@
 
 </main>
 
+
+<!-- ============ Facility detail window (opens from the 教學設備 cards) ============ -->
+<dialog class="fac-dialog" id="fac-dialog" aria-labelledby="fd-title">
+  <div class="fd-bar">
+    <span class="fd-count"></span>
+    <div class="fd-nav">
+      <button type="button" class="fd-btn fd-prev" aria-label="上一個 Previous"><span class="material-symbols-outlined" aria-hidden="true">chevron_left</span></button>
+      <button type="button" class="fd-btn fd-next" aria-label="下一個 Next"><span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></button>
+      <button type="button" class="fd-btn fd-close" aria-label="關閉 Close"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
+    </div>
+  </div>
+  <div class="fd-body"></div>
+</dialog>
+
 <!-- ============ Footer ============ -->
 <footer class="site" id="contact">
   <div class="wrap">
@@ -738,6 +827,18 @@
   setLang(saved === 'en' ? 'en' : 'zh');
   langButtons.forEach(b => b.addEventListener('click', () => setLang(b.dataset.setLang)));
 
+  // ---------- Hide / show the sidebar (desktop) ----------
+  const snToggle = document.querySelector('.sn-toggle');
+  function setCollapsed(c) {
+    document.documentElement.classList.toggle('sn-collapsed', c);
+    snToggle.setAttribute('aria-expanded', !c);
+    const label = c ? '顯示選單 Show menu' : '隱藏選單 Hide menu';
+    snToggle.setAttribute('aria-label', label); snToggle.title = label;
+    try { localStorage.setItem('sn-collapsed', c ? '1' : '0'); } catch (e) {}
+    setTimeout(() => window.dispatchEvent(new Event('resize')), 320);   // let the carousel/parallax re-measure
+  }
+  setCollapsed(document.documentElement.classList.contains('sn-collapsed'));
+  snToggle.addEventListener('click', () => setCollapsed(!document.documentElement.classList.contains('sn-collapsed')));
   // ---------- Sidebar navigation: phone drawer + current-section highlight ----------
   const sn = document.getElementById('sidenav'), snBtn = document.querySelector('.sn-menu');
   const snOv = document.querySelector('.sn-overlay'), snClose = document.querySelector('.sn-close');
@@ -788,6 +889,54 @@
     });
     svg.addEventListener('pointerleave', () => wrap.classList.remove('hover'));
     svg.addEventListener('focusout', () => wrap.classList.remove('hover'));
+  });
+})();
+</script>
+<script>
+/* ================= Facility detail window ================= */
+(function () {
+  const cards = [...document.querySelectorAll('#facilities .facility')];
+  const dlg = document.getElementById('fac-dialog'); if (!cards.length || !dlg || !dlg.showModal) return;
+  const body = dlg.querySelector('.fd-body'), count = dlg.querySelector('.fd-count');
+  let cur = 0;
+  cards.forEach((card, i) => {
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'fac-open'; btn.setAttribute('aria-haspopup', 'dialog');
+    btn.innerHTML = '<span lang="zh">查看詳情</span><span lang="en">View details</span> <span aria-hidden="true">→</span>';
+    const more = card.querySelector('.fac-more'); card.insertBefore(btn, more);
+    card.classList.add('is-clickable');
+    card.addEventListener('click', e => { if (!e.target.closest('a')) open(i); });
+  });
+  function render(i) {
+    const c = cards[i], h = c.querySelector('h3'), p = c.querySelector(':scope > p'), more = c.querySelector('.fac-more');
+    const photo = c.querySelector('.media-slot img, :scope > img'), icon = c.querySelector('.fac-ic');
+    const media = photo ? photo.outerHTML : (icon ? icon.outerHTML : '') +
+      '<span class="ph-tag"><span lang="zh">照片即將更新</span><span lang="en">Photo coming soon</span></span>';
+    const zh = h.querySelector('[lang="zh"]'), en = h.querySelector('[lang="en"]');
+    body.innerHTML = '<div class="fd-wrap"><div class="fd-media"><div class="fd-main">' + media + '</div><div class="fd-thumbs" aria-hidden="true"><div></div><div></div></div></div>' +
+      '<div class="fd-text"><h2 id="fd-title">' + h.innerHTML + '</h2>' +
+      '<div class="fd-sub"><span lang="zh">' + (en ? en.textContent : '') + '</span><span lang="en">' + (zh ? zh.textContent : '') + '</span></div>' +
+      '<p class="fd-desc">' + p.innerHTML + '</p>' + (more ? more.innerHTML : '') + '</div></div>';
+    count.innerHTML = '<b>' + String(i + 1).padStart(2, '0') + '</b> / ' + String(cards.length).padStart(2, '0');
+    dlg.scrollTop = 0;
+  }
+  function open(i) {
+    cur = i; render(i);
+    if (!dlg.open) { dlg.showModal(); document.body.classList.add('fd-lock'); }
+    dlg.querySelector('.fd-close').focus();
+  }
+  const step = d => { cur = (cur + d + cards.length) % cards.length; render(cur); };
+  dlg.querySelector('.fd-prev').addEventListener('click', () => step(-1));
+  dlg.querySelector('.fd-next').addEventListener('click', () => step(1));
+  dlg.querySelector('.fd-close').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });            // click outside the window
+  dlg.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') step(-1);
+    if (e.key === 'ArrowRight') step(1);
+  });
+  dlg.addEventListener('close', () => {
+    document.body.classList.remove('fd-lock');
+    const b = cards[cur].querySelector('.fac-open'); if (b) b.focus({ preventScroll: true });
   });
 })();
 </script>
