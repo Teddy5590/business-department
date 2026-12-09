@@ -7,7 +7,7 @@
 <meta name="description" content="Student works and projects — Department of Business Management, Tzu Chi University. 慈濟大學經營管理學系學生作品與專題。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700;900&display=swap" rel="stylesheet">
 <style>
   /* ============================================================
      Shared design system (same as index.html)
@@ -23,7 +23,7 @@
     --grey-200: #d9d9d9;
     --grey-100: #f2f2f2;
     --white: #ffffff;
-    --font: "Inter", "Noto Sans TC", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --font: "Times New Roman", Times, "Noto Serif TC", "PMingLiU", serif;
     --max: 1240px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -65,7 +65,7 @@
 
   /* Sections */
   section { border-bottom: 1px solid var(--black); }
-  .row { display: grid; grid-template-columns: 3fr 9fr; gap: 48px; padding-top: 88px; padding-bottom: 88px; }
+  .row { display: grid; grid-template-columns: 150px 1fr; gap: 48px 40px; padding-top: 88px; padding-bottom: 88px; }
   .label { font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
   .label .no { display: block; color: var(--red); font-size: 40px; letter-spacing: -.02em; font-weight: 800; line-height: 1; margin-bottom: 10px; }
   h2 { font-size: clamp(30px, 3.6vw, 46px); font-weight: 800; letter-spacing: -.025em; line-height: 1.12; margin-bottom: 24px; }
@@ -262,6 +262,46 @@
   .motion .h2-line path { stroke-dashoffset: 1; transition: stroke-dashoffset 1s cubic-bezier(.65, 0, .35, 1) .45s; }
   .motion h2.in .h2-line path { stroke-dashoffset: 0; }
   .cta .h2-line path { stroke: #ffffff; }
+  /* ================= Sidebar navigation ================= */
+  body { padding-left: 272px; }
+  .sidenav { position: fixed; left: 0; top: 0; bottom: 0; width: 272px; background: #fff; border-right: 1px solid #e3e3e3; z-index: 60;
+    display: flex; flex-direction: column; padding: 26px 18px 20px; overflow-y: auto; }
+  .sn-head { display: flex; align-items: center; justify-content: space-between; padding: 0 8px 22px; border-bottom: 1px solid #eee; }
+  .sn-brand { display: flex; gap: 12px; align-items: center; text-decoration: none; color: var(--black); }
+  .sn-brand b { display: block; font-size: 17px; font-weight: 700; } .sn-brand small { display: block; font-size: 12.5px; color: var(--grey-600); }
+  .sn-close { display: none; }
+  .sn-label { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--grey-400); margin: 20px 10px 8px; }
+  .sn-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+  .sn-list a { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 8px; text-decoration: none; color: #2a2a2a;
+    font-size: 16px; font-weight: 600; transition: background-color .2s, color .2s; }
+  .sn-list .material-symbols-outlined { font-size: 22px; color: var(--grey-600); font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; transition: color .2s; }
+  .sn-list a:hover { background: #f4f4f4; }
+  .sn-list a:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+  .sn-list a.on { background: #f7e9ec; color: var(--red); }
+  .sn-list a.on .material-symbols-outlined { color: var(--red); font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+  .sn-bottom { margin-top: auto; padding-top: 18px; display: flex; flex-direction: column; gap: 14px; }
+  .sn-card { background: var(--black); color: #fff; border-radius: 12px; padding: 18px 16px 16px; }
+  .sn-ic { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--gold, #C8A45D); color: var(--black); margin-bottom: 10px; }
+  .sn-card b { display: block; font-size: 16px; } .sn-card p { font-size: 13px; color: #bdbdbd; margin: 4px 0 12px; line-height: 1.5; }
+  .sn-card a { display: block; text-align: center; background: var(--gold, #C8A45D); color: var(--black); font-weight: 700; font-size: 14px; padding: 9px; border-radius: 6px; text-decoration: none; }
+  .sn-card a:hover { background: #d9b874; }
+  .sn-lang { border-radius: 6px; overflow: hidden; } .sn-lang button { flex: 1; padding: 8px; }
+  .sn-top, .sn-overlay { display: none; }
+  @media (max-width: 860px) {
+    body { padding-left: 0; }
+    .sn-top { display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 1px solid var(--black); padding: 10px 16px; }
+    .sn-mini { display: flex; gap: 10px; align-items: center; font-weight: 700; font-size: 16px; text-decoration: none; color: var(--black); }
+    .sn-mini .brand-mark { height: 28px; }
+    .sn-menu, .sn-close { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid var(--black); background: #fff; border-radius: 6px; cursor: pointer; color: var(--black); }
+    .sidenav { width: 84vw; max-width: 300px; transform: translateX(-100%); visibility: hidden; transition: transform .3s ease, visibility 0s .3s; }
+    .sidenav.open { transform: none; visibility: visible; transition: transform .3s ease; }
+    .sn-overlay { display: block; position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 55; opacity: 0; pointer-events: none; transition: opacity .3s; }
+    .sn-overlay.show { opacity: 1; pointer-events: auto; }
+    body.sn-lock { overflow: hidden; }
+    main section[id], footer[id] { scroll-margin-top: 72px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .sidenav, .sn-overlay { transition: none; } }
+
 </style>
 <script>
   /* Motion: hide the page for a moment until the reveal script is ready (avoids a flash). */
@@ -271,40 +311,48 @@
   }
 </script>
 <!-- CH07 Icon Fonts: Google Material Symbols (only the 3 icons used) -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&amp;icon_names=call,location_on,mail&amp;display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&amp;icon_names=call,close,flag,home,location_on,mail,meeting_room,menu,monitoring,palette,play_circle,school,smart_toy&amp;display=block">
 </head>
 <body>
 
 <!-- ============ Header ============ -->
-<header class="site">
-  <div class="wrap">
-    <a class="brand" href="index.html">
-      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
-      <span class="brand-name">
-        <strong class="bn-main"><span lang="zh">經營管理學系</span><span lang="en">Business Management</span></strong>
-        <span class="bn-sub"><span lang="zh">慈濟大學</span><span lang="en">Tzu Chi University</span></span>
-      </span>
-    </a>
-
-    <nav class="main" aria-label="Main">
-      <ul>
-        <li><a href="index.html"><span lang="zh">系所簡介</span><span lang="en">About</span></a></li>
-        <li><a href="index.html#goals"><span lang="zh">教育目標</span><span lang="en">Goals</span></a></li>
-        <li><a href="index.html#facilities"><span lang="zh">教學設備</span><span lang="en">Facilities</span></a></li>
-        <li><a href="studentworks.html" class="active"><span lang="zh">學生作品</span><span lang="en">Student Works</span></a></li>
-        <li><a href="#contact"><span lang="zh">聯絡我們</span><span lang="en">Contact</span></a></li>
-      </ul>
-    </nav>
-
-    <div class="head-tools">
-      <div class="lang-toggle" role="group" aria-label="Language">
-        <button type="button" data-set-lang="zh" aria-pressed="true">中文</button>
-        <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
-      </div>
-      <button class="menu-btn" type="button" aria-expanded="false"><span lang="zh">選單</span><span lang="en">Menu</span></button>
+<!-- ============ Sidebar navigation (side nav) ============ -->
+<div class="sn-top">
+  <a class="sn-mini" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span><span lang="zh">經營管理學系</span><span lang="en">Business Management</span></span></a>
+  <button class="sn-menu" type="button" aria-controls="sidenav" aria-expanded="false" aria-label="選單 Menu"><span class="material-symbols-outlined" aria-hidden="true">menu</span></button>
+</div>
+<div class="sn-overlay" aria-hidden="true"></div>
+<aside class="sidenav" id="sidenav" aria-label="主選單 Main navigation">
+  <div class="sn-head">
+    <a class="sn-brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span><b><span lang="zh">經營管理學系</span><span lang="en">Business Management</span></b><small><span lang="zh">慈濟大學</span><span lang="en">Tzu Chi University</span></small></span></a>
+    <button class="sn-close" type="button" aria-label="關閉選單 Close menu"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
+  </div>
+  <div class="sn-label"><span lang="zh">選單</span><span lang="en">Menu</span></div>
+  <nav><ul class="sn-list">
+      <li><a href="index.html#about"><span class="material-symbols-outlined" aria-hidden="true">home</span><span><span lang="zh">系所簡介</span><span lang="en">About</span></span></a></li>
+      <li><a href="index.html#goals"><span class="material-symbols-outlined" aria-hidden="true">flag</span><span><span lang="zh">教育目標</span><span lang="en">Goals</span></span></a></li>
+      <li><a href="index.html#facilities"><span class="material-symbols-outlined" aria-hidden="true">meeting_room</span><span><span lang="zh">教學設備</span><span lang="en">Facilities</span></span></a></li>
+      <li><a href="index.html#dashboard"><span class="material-symbols-outlined" aria-hidden="true">monitoring</span><span><span lang="zh">系所數據</span><span lang="en">At a Glance</span></span></a></li>
+      <li><a href="index.html#film"><span class="material-symbols-outlined" aria-hidden="true">play_circle</span><span><span lang="zh">系所影片</span><span lang="en">Film</span></span></a></li>
+      <li><a href="studentworks.html" class="on" aria-current="page"><span class="material-symbols-outlined" aria-hidden="true">palette</span><span><span lang="zh">學生作品</span><span lang="en">Student Works</span></span></a></li>
+      <li><a href="airecord.html"><span class="material-symbols-outlined" aria-hidden="true">smart_toy</span><span><span lang="zh">AI 協作紀錄</span><span lang="en">AI Record</span></span></a></li>
+      <li><a href="#contact"><span class="material-symbols-outlined" aria-hidden="true">mail</span><span><span lang="zh">聯絡我們</span><span lang="en">Contact</span></span></a></li>
+  </ul></nav>
+  <div class="sn-bottom">
+    <div class="sn-card">
+      <span class="sn-ic"><span class="material-symbols-outlined" aria-hidden="true">school</span></span>
+      <b><span lang="zh">學習成果</span><span lang="en">Learning Outcomes</span></b>
+      <p><span lang="zh">看看經管系學生的實作與專題成果。</span><span lang="en">See what our students have built.</span></p>
+      <a href="https://mdm.tcu.edu.tw/p/412-1021-3692.php?Lang=zh-tw" target="_blank" rel="noopener"><span lang="zh">前往查看</span><span lang="en">Explore</span> ↗</a>
+    </div>
+    <div class="lang-toggle sn-lang" role="group" aria-label="Language">
+      <button type="button" data-set-lang="zh" aria-pressed="true">中文</button>
+      <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
     </div>
   </div>
-</header>
+</aside>
+
 
 <main>
 
@@ -332,8 +380,6 @@
       </div>
     </div>
   </div>
-
-  <div class="marquee" aria-hidden="true"><div class="marquee-track"><div class="mq-group"><span class="it"><span lang="zh">專題研究</span><span lang="en">Projects</span></span><span class="dot">✦</span><span class="it"><span lang="zh">實務經營</span><span lang="en">Practicum</span></span><span class="dot">✦</span><span class="it"><span lang="zh">國際交流</span><span lang="en">Global Exchange</span></span><span class="dot">✦</span><span class="it"><span lang="zh">影音作品</span><span lang="en">Media</span></span><span class="dot">✦</span><span class="it"><span lang="zh">校園生活</span><span lang="en">Campus Life</span></span><span class="dot">✦</span><span class="it"><span lang="zh">社企聚落</span><span lang="en">Social Enterprise</span></span><span class="dot">✦</span></div><div class="mq-group"><span class="it"><span lang="zh">專題研究</span><span lang="en">Projects</span></span><span class="dot">✦</span><span class="it"><span lang="zh">實務經營</span><span lang="en">Practicum</span></span><span class="dot">✦</span><span class="it"><span lang="zh">國際交流</span><span lang="en">Global Exchange</span></span><span class="dot">✦</span><span class="it"><span lang="zh">影音作品</span><span lang="en">Media</span></span><span class="dot">✦</span><span class="it"><span lang="zh">校園生活</span><span lang="en">Campus Life</span></span><span class="dot">✦</span><span class="it"><span lang="zh">社企聚落</span><span lang="en">Social Enterprise</span></span><span class="dot">✦</span></div></div></div>
 
   <!-- ============ 01 Selected works ============ -->
   <section id="works">
@@ -665,17 +711,35 @@
     emptyMsg.style.display = shown ? 'none' : 'block';
   }));
 
-  // ---------- Mobile menu ----------
-  const menuBtn = document.querySelector('.menu-btn');
-  const nav = document.querySelector('nav.main');
-  menuBtn.addEventListener('click', () => {
-    const open = nav.classList.toggle('open');
-    menuBtn.setAttribute('aria-expanded', open);
-  });
-  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-    nav.classList.remove('open');
-    menuBtn.setAttribute('aria-expanded', false);
-  }));
+  // ---------- Sidebar navigation: phone drawer + current-section highlight ----------
+  const sn = document.getElementById('sidenav'), snBtn = document.querySelector('.sn-menu');
+  const snOv = document.querySelector('.sn-overlay'), snClose = document.querySelector('.sn-close');
+  const phone = window.matchMedia('(max-width: 860px)');
+  function drawer(open) {
+    sn.classList.toggle('open', open); snOv.classList.toggle('show', open);
+    snBtn.setAttribute('aria-expanded', open); document.body.classList.toggle('sn-lock', open);
+    if (open) sn.querySelector('.sn-list a').focus();
+    else if (sn.contains(document.activeElement)) snBtn.focus();
+  }
+  snBtn.addEventListener('click', () => drawer(!sn.classList.contains('open')));
+  snOv.addEventListener('click', () => drawer(false));
+  snClose.addEventListener('click', () => drawer(false));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && sn.classList.contains('open')) drawer(false); });
+  sn.querySelectorAll('.sn-list a, .sn-card a').forEach(a => a.addEventListener('click', () => { if (phone.matches) drawer(false); }));
+  phone.addEventListener('change', () => drawer(false));
+  const spyLinks = [...sn.querySelectorAll('.sn-list a[href^="#"]')];
+  const spyTargets = spyLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  if (spyTargets.length > 2 && 'IntersectionObserver' in window) {
+    const setOn = id => spyLinks.forEach(a => {
+      const on = a.getAttribute('href') === '#' + id;
+      a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
+    });
+    const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) setOn(e.target.id); }), { rootMargin: '-45% 0px -50% 0px' });
+    spyTargets.forEach(t => spy.observe(t));
+    window.addEventListener('scroll', () => {
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) setOn('contact');
+    }, { passive: true });
+  }
 </script>
 <script>
 /* CH07-5.5 SVG line animation: add a gold underline to every section heading (it draws in when the heading appears). */
